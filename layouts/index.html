@@ -1,0 +1,64 @@
+{{ define "page_header" }}
+<header class="page-header home-header">
+  <h1 class="title">{{ .Title }}</h1>
+  <p class="page-lead">
+    Coordinating official Apache Software Foundation conferences, project meetups,
+    hackathons, and technical community gatherings around the world.
+  </p>
+  <nav class="home-quick-links" aria-label="Quick links">
+    <a class="btn-link btn-link--primary" href="#upcoming-events">Upcoming Events</a>
+    <a class="btn-link" href="/events/index.html">Community Events</a>
+    <a class="btn-link" href="/organize/index.html">Organize an Event</a>
+    <a class="btn-link" href="/volunteer/index.html">Volunteer</a>
+  </nav>
+</header>
+{{ end }}
+
+{{ define "main" }}
+  <div class="home-content">
+    {{ .Content }}
+  </div>
+
+  <section class="home-resources" aria-labelledby="event-resources-heading">
+    <h2 id="event-resources-heading">Event Resources &amp; Community Links</h2>
+    <p class="section-intro">
+      Key guides, templates, and communication channels for discovering, submitting, and organizing Apache events.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Resource</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="/events/index.html">Community Events</a></td>
+            <td>Browse featured 2026 events and learn how to coordinate your own project gathering.</td>
+          </tr>
+          <tr>
+            <td><a href="/event/calendar.html">Conferences Calendar &amp; iCal</a></td>
+            <td>View the full Google Calendar or subscribe to the public iCal feed.</td>
+          </tr>
+          <tr>
+            <td><a href="/organize/index.html">Organize an Event</a></td>
+            <td>Self-service guides, Sprint in a Box, Day-of Checklist, and event page templates.</td>
+          </tr>
+          <tr>
+            <td><a href="/volunteer/index.html">Volunteer Opportunities</a></td>
+            <td>Contribute to hackathons, speaker support, university outreach, meetups, and design.</td>
+          </tr>
+          <tr>
+            <td><a href="/involved/mailing-lists.html">Mailing Lists &amp; Slack</a></td>
+            <td>Join event announcements, <a href="https://lists.apache.org/list.html?dev@community.apache.org">dev@community.apache.org</a>, or ApacheCon Slack.</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.apache.org/foundation/marks/events.html">Third Party Event Branding Policy</a></td>
+            <td>Review trademark and approval requirements when using Apache project names.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+{{ end }}

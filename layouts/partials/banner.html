@@ -1,11 +1,119 @@
-<div id="banner">
-    <div>
-        <div class="topbanner">
-            <div class="sitename">Apache Software Foundation Events</div>
-            <a class="logo" href="https://www.apache.org">
-                <img alt="ASF website" src="https://apache.org/img/asf_logo.png" width="164">
-            </a>
-            {{ partial "breadcrumbs.html" . }}
-        </div>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header" role="banner">
+  <div class="site-container header-top">
+    <a class="site-brand" href="/index.html">
+      <img src="/images/apache-oak-leaf.svg" alt="" class="site-brand-icon" width="28" height="43" aria-hidden="true">
+      <span class="site-brand-text">
+        <span class="site-brand-name">Apache Events</span>
+        <span class="site-brand-sub">The Apache Software Foundation</span>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <a class="asf-logo-link" href="https://www.apache.org" aria-label="The Apache Software Foundation website">
+        <img src="https://apache.org/img/asf_logo.png" alt="Apache Software Foundation" class="asf-logo-img" width="156">
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-menu" aria-label="Toggle navigation menu">
+        <svg class="nav-toggle-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <span>Menu</span>
+      </button>
     </div>
   </div>
+
+  <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+    <div class="site-container">
+      {{- $rel := .RelPermalink -}}
+      {{- $isHome := .IsHome -}}
+      {{- $isEvents := or (hasPrefix $rel "/events/") (hasPrefix $rel "/event/") -}}
+      {{- $isOrganize := hasPrefix $rel "/organize/" -}}
+      {{- $isInvolved := or (hasPrefix $rel "/involved/") (hasPrefix $rel "/volunteer/") -}}
+      {{- $isAbout := hasPrefix $rel "/about/" -}}
+      <ul id="site-nav-menu" class="nav-list">
+        <li class="nav-item">
+          <a class="nav-link{{ if $isHome }} is-active{{ end }}" href="/index.html"{{ if $isHome }} aria-current="page"{{ end }}>Home</a>
+        </li>
+
+        <li class="nav-item has-dropdown">
+          <div class="nav-item-row">
+            <a class="nav-link{{ if $isEvents }} is-active{{ end }}" href="/events/index.html"{{ if eq $rel "/events/index.html" }} aria-current="page"{{ end }}>Events</a>
+            <button class="nav-dropdown-btn" type="button" aria-expanded="false" aria-label="Toggle Events submenu">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <ul class="nav-dropdown">
+            <li><a href="/events/index.html">Community Events</a></li>
+            <li><a href="/event/index.html">Upcoming Calendar</a></li>
+            <li><a href="/event/calendar.html">Google Calendar &amp; iCal</a></li>
+            <li><a href="/event/past-events.html">Past Events</a></li>
+            <li><a href="https://communityovercode.apache.org/about/">Community Over Code</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-dropdown">
+          <div class="nav-item-row">
+            <a class="nav-link{{ if $isOrganize }} is-active{{ end }}" href="/organize/index.html"{{ if eq $rel "/organize/index.html" }} aria-current="page"{{ end }}>Organize</a>
+            <button class="nav-dropdown-btn" type="button" aria-expanded="false" aria-label="Toggle Organize submenu">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <ul class="nav-dropdown">
+            <li><a href="/organize/index.html">Organize an Event</a></li>
+            <li><a href="/organize/small-event-guide.html">Small Event Guide</a></li>
+            <li><a href="/organize/templates/sprint-in-a-box.html">Sprint in a Box</a></li>
+            <li><a href="/organize/templates/day-of-checklist.html">Day-of Checklist</a></li>
+            <li><a href="https://www.apache.org/foundation/marks/events.html">Event Branding Policy</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-dropdown">
+          <div class="nav-item-row">
+            <a class="nav-link{{ if $isInvolved }} is-active{{ end }}" href="/involved/index.html"{{ if eq $rel "/involved/index.html" }} aria-current="page"{{ end }}>Get Involved</a>
+            <button class="nav-dropdown-btn" type="button" aria-expanded="false" aria-label="Toggle Get Involved submenu">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <ul class="nav-dropdown">
+            <li><a href="/involved/index.html">Introduction</a></li>
+            <li><a href="/volunteer/index.html">Volunteer!</a></li>
+            <li><a href="/involved/mailing-lists.html">Mailing Lists</a></li>
+            <li><a href="https://s.apache.org/apachecon-slack">Slack</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-dropdown">
+          <div class="nav-item-row">
+            <a class="nav-link{{ if $isAbout }} is-active{{ end }}" href="/about/index.html"{{ if eq $rel "/about/index.html" }} aria-current="page"{{ end }}>About</a>
+            <button class="nav-dropdown-btn" type="button" aria-expanded="false" aria-label="Toggle About submenu">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <ul class="nav-dropdown">
+            <li><a href="/about/index.html">General Information</a></li>
+            <li><a href="/about/commcode/index.html">About Community Over Code</a></li>
+            <li><a href="/about/endorsed.html">Endorsed Events</a></li>
+            <li><a href="/about/roadshow.html">Roadshows</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-dropdown">
+          <div class="nav-item-row">
+            <button class="nav-link nav-link-btn" type="button" aria-expanded="false">
+              <span>ASF</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <ul class="nav-dropdown nav-dropdown-right">
+            <li><a href="https://www.apache.org">Apache Software Foundation</a></li>
+            <li><a href="https://community.apache.org">Community Development</a></li>
+            <li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li>
+            <li><a href="https://www.apache.org/foundation/sponsorship.html">Become a Sponsor</a></li>
+            <li><a href="https://www.apache.org/security/">Security</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>

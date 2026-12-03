@@ -18,13 +18,13 @@
 
 <html lang="en">
 <head>
-  <meta name="description" content="Apache Events">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Apache Software Foundation Events — official conferences, community meetups, hackathons, and technical gatherings.">
   <meta name="keywords" content="apache, apache events, apache community, opensource">
 
   <title>{{ .Title }}</title>
 
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <link href="/style/screen.css" rel="stylesheet" type="text/css">
   {{- if .HasShortcode "image" }}
     {{- partial "image-preview.html" . }}
@@ -32,53 +32,83 @@
   <link rel="icon" type="image/svg+xml" href="/images/apache-oak-leaf.svg">
 </head>
 
-<body>
+<body id="site-body"{{ if .IsHome }} class="is-home"{{ end }}>
   {{ partial "banner.html" . }}
 
-  <button id="nav-toggle" aria-label="Toggle navigation">☰ Menu</button>
-
-  <div id="navigation">
-    <ul>
-      <li><a href="/index.html">Home</a></li>
-    </ul>
-
-    <h1>About Apache Events</h1>
-    <ul>
-      <li><a href="/about/index.html">General information</a></li>
-      <li><a href="https://communityovercode.apache.org/about/">Community Over Code</a></li>
-      <li><a href="/events/">Community Events</a></li>
-    </ul>
-
-    <h1>Getting Involved</h1>
-    <ul>
-      <li><a href="/involved/index.html">Introduction</a></li>
-      <li><a href="/involved/mailing-lists.html">Mailing Lists</a></li>
-      <li><a href="/volunteer/">Volunteer!</a></li>
-      <li><a href="https://s.apache.org/apachecon-slack">Slack</a></li>
-    </ul>
-
-    <h1>ASF</h1>
-    <ul>
-      <li><a href="https://www.apache.org">Apache Software Foundation</a></li>
-      <li><a href="https://community.apache.org">Community Development</a></li>
-      <li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li>
-      <li><a href="https://www.apache.org/foundation/sponsorship.html">Become a Sponsor</a></li>
-      <li><a href="https://www.apache.org/security/">Security</a></li>
-    </ul>
-  </div>
-
-  <div id="content">
-    <h1 class="title">{{ .Title }}</h1>
-    {{ block "main" . }}{{ end }}
-  </div>
+  <main id="main-content" class="site-main" tabindex="-1">
+    <div id="content" class="site-container">
+      {{ partial "breadcrumbs.html" . }}
+      {{ block "page_header" . }}
+      <header class="page-header">
+        <h1 class="title">{{ .Title }}</h1>
+      </header>
+      {{ end }}
+      <div class="page-body">
+        {{ block "main" . }}{{ end }}
+      </div>
+    </div>
+  </main>
 
   {{ partial "footer.html" . }}
 
   <script>
-    document.getElementById('nav-toggle').addEventListener('click', function() {
-      var nav = document.getElementById('navigation');
-      nav.classList.toggle('open');
-    });
+    (function () {
+      var navToggle = document.getElementById('nav-toggle');
+      var navMenu = document.getElementById('site-nav-menu');
+      var dropdownItems = document.querySelectorAll('.nav-item.has-dropdown');
+
+      function closeAllDropdowns(exceptItem) {
+        dropdownItems.forEach(function (item) {
+          if (item !== exceptItem) {
+            item.classList.remove('is-open');
+            var btn = item.querySelector('.nav-dropdown-btn, .nav-link-btn');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (navToggle && navMenu) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = navMenu.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (!isOpen) {
+            closeAllDropdowns(null);
+          }
+        });
+      }
+
+      dropdownItems.forEach(function (item) {
+        var btn = item.querySelector('.nav-dropdown-btn, .nav-link-btn');
+        if (!btn) return;
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var willOpen = !item.classList.contains('is-open');
+          closeAllDropdowns(item);
+          item.classList.toggle('is-open', willOpen);
+          btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('#site-nav')) {
+          closeAllDropdowns(null);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeAllDropdowns(null);
+          if (navMenu && navMenu.classList.contains('is-open')) {
+            navMenu.classList.remove('is-open');
+            if (navToggle) {
+              navToggle.setAttribute('aria-expanded', 'false');
+              navToggle.focus();
+            }
+          }
+        }
+      });
+    })();
   </script>
 </body>
 </html>

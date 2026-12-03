@@ -1,14 +1,71 @@
-<footer id="footer">
-    <div class="copyright">
+<footer id="footer" class="site-footer" role="contentinfo">
+  <div class="site-container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-heading">
+          <img src="/images/apache-oak-leaf.svg" alt="" width="20" height="31" aria-hidden="true">
+          <span>Apache Software Foundation Events</span>
+        </div>
+        <p class="footer-meta">
+          Coordinated by Apache volunteers, conference planners, and the
+          <a href="https://community.apache.org">Apache Community Development</a> community.
+        </p>
+        <p class="footer-meta">
+          Website source:
+          <a href="https://github.com/apache/comdev-events-site">comdev-events-site</a>.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Events</h2>
+        <ul>
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/events/index.html">Community Events</a></li>
+          <li><a href="/event/index.html">Upcoming Calendar</a></li>
+          <li><a href="/event/calendar.html">Google Calendar &amp; iCal</a></li>
+          <li><a href="/event/past-events.html">Past Events</a></li>
+          <li><a href="https://communityovercode.apache.org/about/">Community Over Code</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Organize &amp; Involved</h2>
+        <ul>
+          <li><a href="/organize/index.html">Organize an Event</a></li>
+          <li><a href="/organize/small-event-guide.html">Small Event Guide</a></li>
+          <li><a href="/volunteer/index.html">Volunteer Opportunities</a></li>
+          <li><a href="/involved/index.html">Getting Involved</a></li>
+          <li><a href="/involved/mailing-lists.html">Mailing Lists</a></li>
+          <li><a href="https://s.apache.org/apachecon-slack">Slack</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Apache Foundation</h2>
+        <ul>
+          <li><a href="https://www.apache.org">Apache Software Foundation</a></li>
+          <li><a href="https://community.apache.org">Community Development</a></li>
+          <li><a href="https://www.apache.org/foundation/marks/events.html">Event Branding Policy</a></li>
+          <li><a href="https://www.apache.org/foundation/policies/conduct.html">Code of Conduct</a></li>
+          <li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li>
+          <li><a href="https://www.apache.org/foundation/sponsorship.html">Become a Sponsor</a></li>
+          <li><a href="https://www.apache.org/security/">Security</a></li>
+          <li><a href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal copyright">
       <p>
         Copyright &copy; {{ now.Year }} The Apache Software Foundation, Licensed under
         the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.
-        <br>
+      </p>
+      <p>
         Apache and the Apache logo are trademarks of The Apache Software Foundation.
-        <br>
         This website is generated from the
         <a href="https://github.com/apache/comdev-events-site">comdev-events-site</a>
         repository.
       </p>
     </div>
+  </div>
 </footer>
