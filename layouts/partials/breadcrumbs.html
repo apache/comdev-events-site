@@ -1,23 +1,38 @@
-{{ $url := replace .Permalink ( printf "%s" .Site.BaseURL) "" }}
-{{ $segments := split (trim $url "/") "/" }}
-<span class="breadcrumbs">
-    <a href="/">Home</a>
-    {{ $href := "" }}
-    {{ range $index, $element := $segments }}
-        {{ if ne $element "" }}
-            {{ $href = printf "%s/%s" $href $element }}
-            {{ $label := $element }}
-            {{ if not (findRE "^[0-9]+$" $element) }}
-                {{ $label = (humanize $element | replaceRE "\\.[hH]tml$" "") }}
-            {{ else }}
-                {{ $label = (replaceRE "\\.[hH]tml$" "" $element) }}
-            {{ end }}
-            {{ if and (eq $index (sub (len $segments) 1)) $.Params.linktitle }}
-                {{ $label = $.LinkTitle }}
-            {{ end }}
-            {{ if ne (lower $label) "index" }}
-                &nbsp; <a href='{{ $href }}'>{{ $label }}</a>
-            {{ end }}
-        {{ end }}
-    {{ end }}
-</span>
+{{- if not .IsHome -}}
+{{- $segments := split (trim .RelPermalink "/") "/" -}}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol class="breadcrumb-list">
+    <li><a href="/index.html">Home</a></li>
+    {{- $href := "" -}}
+    {{- range $index, $element := $segments -}}
+      {{- if ne $element "" -}}
+        {{- $href = printf "%s/%s" $href $element -}}
+        {{- $label := $element -}}
+        {{- if not (findRE "^[0-9]+$" $element) -}}
+          {{- $label = (humanize $element | replaceRE "\\.[hH]tml$" "") -}}
+        {{- else -}}
+          {{- $label = (replaceRE "\\.[hH]tml$" "" $element) -}}
+        {{- end -}}
+        {{- if and (eq $index (sub (len $segments) 1)) $.Params.linktitle -}}
+          {{- $label = $.LinkTitle -}}
+        {{- end -}}
+        {{- if ne (lower $label) "index" -}}
+          {{- $isLast := eq $index (sub (len $segments) 1) -}}
+          {{- $linkHref := $href -}}
+          {{- if not (strings.HasSuffix $linkHref ".html") -}}
+            {{- $linkHref = printf "%s/index.html" $linkHref -}}
+          {{- end -}}
+          {{- $targetPage := site.GetPage (trim $href "/") -}}
+          {{- if $isLast -}}
+            <li><span aria-current="page">{{ $label }}</span></li>
+          {{- else if $targetPage -}}
+            <li><a href="{{ $targetPage.RelPermalink }}">{{ $label }}</a></li>
+          {{- else -}}
+            <li><span>{{ $label }}</span></li>
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  </ol>
+</nav>
+{{- end -}}
